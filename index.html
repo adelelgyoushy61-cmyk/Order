@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شراكات أوردر - الخطط والاشتراكات التفصيلية</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff8eb',
+                            100: '#fdeed3',
+                            200: '#fbdca7',
+                            300: '#fbc371',
+                            400: '#fa9e3b',
+                            500: '#f7941d', // برتقالي أوردر الأساسي
+                            600: '#de7210',
+                            700: '#b8510f',
+                            800: '#923e12',
+                        },
+                        navy: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            700: '#334155',
+                            800: '#1e293b', // كحلي أوردر الداكن
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm backdrop-blur-md bg-white/95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-12 h-12 bg-brand-500 rounded-xl flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-brand-500/20">
+                    O
+                </div>
+                <div>
+                    <span class="text-2xl font-black text-navy-800 font-tajawal">أوردر <span
+                            class="text-brand-500">ORDER</span></span>
+                    <p class="text-[10px] text-slate-400 font-bold">بوابة الشركاء والموردين الرسمية</p>
+                </div>
+            </div>
+            <nav class="hidden lg:flex items-center gap-6 font-bold text-sm text-slate-600">
+                <a href="#trial-plans" class="hover:text-brand-500 transition-colors">خطط الاشتراك التجريبية</a>
+                <a href="#post-trial-pricing" class="hover:text-brand-500 transition-colors">باقات ما بعد التجربة</a>
+                <a href="#marketing-support" class="hover:text-brand-500 transition-colors">الدعم التسويقي والترويج</a>
+                <a href="#bridge-concept" class="hover:text-brand-500 transition-colors">جسر أونلاين/أوفلاين</a>
+                <a href="#customer-types" class="hover:text-brand-500 transition-colors">تحليل سلوك المشتري</a>
+                <a href="#why-succeed" class="hover:text-brand-500 transition-colors">عوامل نجاح المنظومة</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleModal('modal-join')"
+                    class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-brand-500/15">
+                    انضم كشريك الآن
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- البانر الترحيبي ورؤية الشراكة -->
+    <section
+        class="bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white py-16 sm:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 right-10 w-80 h-80 bg-brand-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 left-10 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 text-brand-300 rounded-full text-xs sm:text-sm font-extrabold">
+                <i class="fa-solid fa-handshake"></i> شركاء النجاح والإدارة المتكاملة
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black font-tajawal leading-tight">
+                خطتنا لبناء منظومة متكاملة تربط <br class="hidden sm:inline">
+                <span class="text-brand-500">البائع بالعميل</span> بأقل تكلفة وأعلى فائدة
+            </h1>
+            <p class="text-slate-300 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+                في "أوردر" لسنا مجرد منصة تجارة عادية، نحن شريكك اللوجستي والتقني الذي يضمن لك تقليل الهدر والوصول
+                لأسواق غير محدودة بأمان كامل.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 pt-4 text-sm font-semibold text-slate-400">
+                <span><i class="fa-solid fa-circle-check text-brand-500 ml-2"></i>أقل تكاليف تشغيل</span>
+                <span><i class="fa-solid fa-circle-check text-brand-500 ml-2"></i>تغطية كامل المحافظات</span>
+                <span><i class="fa-solid fa-circle-check text-brand-500 ml-2"></i>دعم فني واستشاري متواصل</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: فترات التجربة المجانية والملاحظة المهمة -->
+    <section id="trial-plans" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- كارت التنبيه والملاحظة الهامة من الصورة -->
+            <div
+                class="bg-brand-50 border-r-8 border-brand-500 p-6 rounded-2xl mb-16 shadow-sm grid md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-8 space-y-2">
+                    <span class="bg-brand-500 text-white text-xs font-black px-3 py-1 rounded-full"><i
+                            class="fa-solid fa-star ml-1"></i> ملاحظة هامة جداً للشركاء</span>
+                    <h3 class="text-xl font-extrabold text-navy-800">فترة تجربة مجانية خالية من الالتزامات المالية</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        بعد انتهاء فترة التجربة المجانية (3 أشهر للبراندات الصغيرة والمتوسطة، و 6 أشهر للبراندات الكبيرة
+                        والعالمية) يمكنك بكل حرية اختيار الباقة الأنسب لطبيعة عملك لتكملة رحلتك الاستثمارية معنا بأقل
+                        التكاليف المتاحة.
+                    </p>
+                </div>
+                <div class="md:col-span-4 bg-white p-5 rounded-xl border border-brand-100 space-y-3">
+                    <h4 class="font-bold text-sm text-navy-800"><i
+                            class="fa-solid fa-circle-question text-brand-500 ml-1"></i> لماذا نقدم فترات مجانية؟</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        لأننا نمنحكم فرصة كاملة لتجربة كفاءة المنصة اللوجستية والتقنية وتحقيق نتائج مبيعات حقيقية
+                        وملموسة قبل الالتزام بأي مبالغ مالية، فشعارنا شراكة طويلة الأمد وليست مكاسب مؤقتة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- تفاصيل خطط الاشتراك الثلاث للبراندات -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">مرحلة الانطلاق</span>
+                <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">خطط اشتراك وتأسيس البراندات الأولية</h2>
+                <p class="text-slate-500">صُممت هذه الخطط لتسهيل اندماج علامتك التجارية بالمنصة وتجربتها بحرية مطلقة.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- الباقة 1: البراندات الصغيرة -->
+                <div
+                    class="bg-slate-50 p-8 rounded-3xl border border-slate-200/60 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span
+                                class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold">للمشاريع
+                                الناشئة والصغيرة</span>
+                            <span class="text-2xl text-slate-400"><i class="fa-solid fa-shop"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-800">باقة البراندات الصغيرة</h3>
+                        <p class="text-slate-500 text-sm">الحل النموذجي للبدء الفوري وبناء متجرك الرقمي الأول بتكاليف
+                            تشغيلية شبه منعدمة.</p>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/50 space-y-2">
+                            <span class="block text-xs text-slate-400 font-bold">فترة التجربة والمستقبل:</span>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-black text-brand-500">مجاناً</span>
+                                <span class="text-slate-500 text-sm">لأول 3 أشهر</span>
+                            </div>
+                            <span
+                                class="block text-xs text-slate-500 font-semibold border-t border-slate-100 pt-2 mt-2">ثم
+                                بعد ذلك 200 جنيه اشتراك شهرياً فقط</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>إنشاء متجر
+                                    إلكتروني احترافي بالكامل</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>رفع عدد غير محدود
+                                    من المنتجات والسلع</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>لوحة تحكم كاملة
+                                    وسهلة لإدارة المخزون</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>إعلانات داخل
+                                    المنصة بتكلفة منخفضة جداً</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>دعم فني كامل
+                                    ومتواصل طوال فترة العمل</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="toggleModal('modal-join')"
+                        class="w-full mt-8 py-3.5 bg-navy-800 hover:bg-navy-900 text-white font-extrabold rounded-xl transition-all text-sm">تسجيل
+                        مجاني فوري</button>
+                </div>
+
+                <!-- الباقة 2: البراندات المتوسطة -->
+                <div
+                    class="bg-white p-8 rounded-3xl border-2 border-brand-500 shadow-md relative flex flex-col justify-between">
+                    <div
+                        class="absolute -top-4 right-6 bg-brand-500 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-md">
+                        الأكثر اختياراً ونمواً</div>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-brand-100 text-brand-800 px-3 py-1 rounded-full font-bold">للمحلات
+                                والشركات النامية</span>
+                            <span class="text-2xl text-brand-500"><i class="fa-solid fa-store-slash"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-800">باقة البراندات المتوسطة</h3>
+                        <p class="text-slate-500 text-sm">المسار الأقوى لزيادة رقعة انتشارك وتوسيع قاعدة زبائنك عبر
+                            أدوات تسويقية متطورة.</p>
+
+                        <div class="bg-brand-50 p-4 rounded-xl border border-brand-100 space-y-2">
+                            <span class="block text-xs text-brand-600 font-bold">فترة التجربة والمستقبل:</span>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-black text-brand-500">مجاناً</span>
+                                <span class="text-slate-500 text-sm">لأول 3 أشهر</span>
+                            </div>
+                            <span
+                                class="block text-xs text-brand-700 font-semibold border-t border-brand-100 pt-2 mt-2">ثم
+                                بعد ذلك 255 جنيهاً اشتراك شهرياً فقط</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>جميع مميزات الباقة
+                                    الصغيرة كاملة</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>ظهور أولوي أكبر في
+                                    نتائج البحث للمستخدمين</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>أدوات متقدمة
+                                    لتحليل المبيعات وسلوك العملاء</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>إمكانية إنشاء
+                                    وتوزيع كوبونات خصم وعروض مخصصة</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>تقارير تسويقية
+                                    وتحليلات متقدمة شهرياً</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="toggleModal('modal-join')"
+                        class="w-full mt-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-extrabold rounded-xl transition-all text-sm shadow-md shadow-brand-500/10">سجل
+                        مجاناً الآن</button>
+                </div>
+
+                <!-- الباقة 3: البراندات الكبيرة والعالمية -->
+                <div
+                    class="bg-slate-50 p-8 rounded-3xl border border-slate-200/60 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold">للعلامات
+                                الكبرى والتوكيلات</span>
+                            <span class="text-2xl text-blue-600"><i class="fa-solid fa-building-columns"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-800">البراندات الكبيرة والعالمية</h3>
+                        <p class="text-slate-500 text-sm">مخصصة للمؤسسات وسلاسل المتاجر التي تمتلك أنظمة برمجية وبنية
+                            تحتية مسبقة.</p>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200/50 space-y-2">
+                            <span class="block text-xs text-slate-400 font-bold">فترة التجربة والاستدامة:</span>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-black text-brand-500">مجاناً</span>
+                                <span class="text-slate-500 text-sm">لأول 6 أشهر كاملة</span>
+                            </div>
+                            <span
+                                class="block text-xs text-slate-500 font-semibold border-t border-slate-100 pt-2 mt-2">إمكانية
+                                تمديد الفترة حتى 12 شهراً مجاناً للبراندات الاستراتيجية</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>ربط برمجي مباشر
+                                    ومؤتمت مع موقعك أو نظام ERP</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>مزامنة فورية
+                                    ودقيقة للمنتجات والمخازن والأسعار</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>استقبال وتوزيع آلي
+                                    للطلبات إلى أقرب فروعك</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>حملات وإعلانات
+                                    تسويقية مدعومة برعاية المنصة</span></li>
+                            <li class="flex items-start gap-2.5"><i
+                                    class="fa-solid fa-circle-check text-brand-500 mt-0.5"></i> <span>مدير حساب مخصص
+                                    واستشاري نمو للأعمال</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="toggleModal('modal-join')"
+                        class="w-full mt-8 py-3.5 bg-navy-800 hover:bg-navy-900 text-white font-extrabold rounded-xl transition-all text-sm">طلب
+                        شراكة مؤسسية</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن تفاعلي: جدول مقارنة باقات ما بعد فترة التجربة بالتفصيل الممل -->
+    <section id="post-trial-pricing" class="py-20 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">الجدول والمقارنات
+                    الرسمية</span>
+                <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">الباقات المتاحة للبراندات بعد فترة
+                    التجربة</h2>
+                <p class="text-slate-500">اختر مسارك المستقبلي بدقة. نمنحك كافة التفاصيل لتتخذ القرار الأفضل لعملك.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm bg-white">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-navy-800 text-white text-sm sm:text-base">
+                            <th class="p-5 font-bold">اسم الميزة / الباقة</th>
+                            <th class="p-5 font-bold text-center border-r border-white/10">الباقة الأساسية</th>
+                            <th class="p-5 font-bold text-center border-r border-white/10 bg-brand-500">الباقة المتقدمة
+                            </th>
+                            <th class="p-5 font-bold text-center border-r border-white/10">الباقة الاحترافية</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm sm:text-base text-slate-700">
+                        <!-- صف السعر -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">السعر الشهري الاستثماري</td>
+                            <td class="p-5 text-center font-black text-navy-800 border-r border-slate-100">200 جنيه</td>
+                            <td
+                                class="p-5 text-center font-black text-brand-600 bg-brand-50/40 border-r border-slate-100">
+                                350 جنيه</td>
+                            <td class="p-5 text-center font-black text-navy-800 border-r border-slate-100">600 جنيه</td>
+                        </tr>
+                        <!-- صف عدد المنتجات -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">عدد المنتجات المسموح برفعها</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-600 font-bold"><i
+                                    class="fa-solid fa-infinity ml-1"></i> غير محدود</td>
+                            <td
+                                class="p-5 text-center border-r border-slate-100 text-green-600 font-bold bg-brand-50/20">
+                                <i class="fa-solid fa-infinity ml-1"></i> غير محدود</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-600 font-bold"><i
+                                    class="fa-solid fa-infinity ml-1"></i> غير محدود</td>
+                        </tr>
+                        <!-- صف الإعلانات -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">إعلانات تسويقية داخل المنصة</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg"><i
+                                    class="fa-solid fa-circle-check"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg bg-brand-50/20">
+                                <i class="fa-solid fa-circle-check"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg"><i
+                                    class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <!-- صف الظهور -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">أولوية الظهور في نتائج البحث</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-slate-300 text-lg"><i
+                                    class="fa-solid fa-circle-xmark"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg bg-brand-50/20">
+                                <i class="fa-solid fa-circle-check"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg"><i
+                                    class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                        <!-- صف التقارير -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">تقارير وتحليلات المبيعات</td>
+                            <td class="p-5 text-center border-r border-slate-100 font-semibold text-slate-500">تقارير
+                                أساسية</td>
+                            <td
+                                class="p-5 text-center border-r border-slate-100 font-semibold text-brand-600 bg-brand-50/20">
+                                تقارير متقدمة</td>
+                            <td class="p-5 text-center border-r border-slate-100 font-semibold text-navy-800">تقارير
+                                شاملة ومفصلة</td>
+                        </tr>
+                        <!-- صف الدعم الفني -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">نظام الدعم الفني واللوجستي</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-slate-600">أساسي (ساعات العمل)
+                            </td>
+                            <td
+                                class="p-5 text-center border-r border-slate-100 text-brand-600 font-bold bg-brand-50/20">
+                                متميز ومتواصل 24/7</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-navy-800 font-bold">أولوية فائقة
+                                وتخصيص كامل</td>
+                        </tr>
+                        <!-- صف مدير الحساب -->
+                        <tr>
+                            <td class="p-5 font-bold bg-slate-50/50">مدير حساب مخصص لأعمالك</td>
+                            <td class="p-5 text-center border-r border-slate-100 text-slate-300 text-lg"><i
+                                    class="fa-solid fa-circle-xmark"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-slate-300 text-lg bg-brand-50/20">
+                                <i class="fa-solid fa-circle-xmark"></i></td>
+                            <td class="p-5 text-center border-r border-slate-100 text-green-500 text-lg"><i
+                                    class="fa-solid fa-circle-check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: إعلانات ممولة ودعم تسويقي شامل -->
+    <section id="marketing-support" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">الانتشار والوصول
+                        للمستهلك</span>
+                    <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">إعلانات ممولة ودعم تسويقي شامل ومستمر
+                    </h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        نحن لا نمنحك متجراً صامتاً فحسب؛ بل نقود حركة المرور والعملاء المستهدفين لشراء سلعك وخدماتك عبر
+                        توفير منظومة ترويجية وتغطيات متطورة تضمن تفوقك التجاري:
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex gap-4 items-start">
+                            <div
+                                class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-crosshairs"></i></div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">استهداف دقيق للمشترين</h4>
+                                <p class="text-xs text-slate-500 mt-1">تحديد فئات المشترين الأنسب وفقاً لاهتماماتهم
+                                    ومواقعهم الجغرافية لزيادة كفاءة الصرف الإعلاني.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex gap-4 items-start">
+                            <div
+                                class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-rectangle-ad"></i></div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">حملات تسويقية وحيازة</h4>
+                                <p class="text-xs text-slate-500 mt-1">إطلاق حملات ممولة كبرى بانتظام على السوشيال ميديا
+                                    ومحركات البحث للترويج لشركائنا.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex gap-4 items-start">
+                            <div
+                                class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-tags"></i></div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">عروض ترويجية وموسمية</h4>
+                                <p class="text-xs text-slate-500 mt-1">المشاركة المجانية في السيزونز والجمعة البيضاء
+                                    لتسريع وتيرة تصريف بضائعك ومخزونك.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 flex gap-4 items-start">
+                            <div
+                                class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-bullhorn"></i></div>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">تغطيات حية وتصويرية للمتاجر</h4>
+                                <p class="text-xs text-slate-500 mt-1">يقوم صناع محتوى متخصصون بتغطية متاجرك ومنتجاتك
+                                    وصناعة ريلز احترافية لنشرها.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="absolute inset-0 bg-brand-100 rounded-[40px] rotate-2 -z-10 scale-95 opacity-50"></div>
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczNBg8Yx7q30U7_R32q6E_yYfF_vU4y5Q7J8rK_I0_I4U7fQJ4N6X8qj8Q7P7Qj3N3E8K6T9I1fQ8W7_5J8G9O8L8k3T_j0R9W8A=w1024-h1024"
+                        alt="دعم تسويقي متميز لأوردر" class="rounded-[40px] shadow-lg w-full max-w-md object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: نحن الجسر بين الأونلاين والأوفلاين (The Hybrid Concept) -->
+    <section id="bridge-concept" class="py-20 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">التحول الرقمي الهجين</span>
+                <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">نحن الجسر الحقيقي بين الأونلاين
+                    والأوفلاين</h2>
+                <p class="text-slate-500">لا نطلب منك التخلي عن فرعك الفعلي، بل نمنحه أجنحة رقمية تحلق بأرباحه نحو
+                    السحاب.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- الطرف الأول: المتجر التقليدي -->
+                <div
+                    class="bg-white p-8 rounded-3xl border border-slate-200/50 shadow-sm space-y-4 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -z-10"></div>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-bold">المتجر الفعلي
+                        (Offline)</span>
+                    <h3 class="text-xl font-bold text-navy-800"><i
+                            class="fa-solid fa-store ml-2 text-slate-400"></i>المتجر التقليدي المحدود</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        يمتلك فرعاً فعلياً يعتمد بالكامل على الزبائن العابرين جغرافياً، ويواجه تحديات التقلبات الجوية،
+                        وضعف المبيعات خارج المحيط المباشر للمتجر، مع مصاريف إيجار وكهرباء ثابتة.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 text-xs text-slate-400">
+                        <i class="fa-solid fa-circle-exclamation text-brand-500 ml-1"></i> تغطية محدودة جداً • معدلات
+                        نمو بطيئة • تكاليف تشغيل مرتفعة
+                    </div>
+                </div>
+
+                <!-- الطرف الثاني: النظام الرقمي -->
+                <div class="bg-navy-800 p-8 rounded-3xl text-white space-y-4 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-full -z-10"></div>
+                    <span class="text-xs bg-brand-500/20 text-brand-300 px-3 py-1 rounded-full font-bold">نظام أوردر
+                        الرقمي (Online)</span>
+                    <h3 class="text-xl font-bold text-white"><i
+                            class="fa-solid fa-network-wired ml-2 text-brand-500"></i>النموذج الهجين الذكي</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        يعرض منتجات متجرك التقليدي ويستقبل آلاف الطلبات الرقمية فوراً، ممهداً لك طريقاً سريعة لبناء
+                        علامة تجارية قوية، توسع جغرافي غير محدود، وزيادة في المبيعات دون مصاريف تأسيس فروع جديدة.
+                    </p>
+                    <div class="pt-4 border-t border-white/10 text-xs text-slate-400">
+                        <i class="fa-solid fa-circle-check text-green-400 ml-1"></i> بناء براند قوي • انتشار بكامل
+                        المحافظات • مبيعات مستمرة 24/7
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: أنواع العملاء على المنصة وسلوكهم (Customer Behavior) -->
+    <section id="customer-types" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">فهم المستهلك</span>
+                <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">من هم عملاؤك على تطبيق أوردر؟</h2>
+                <p class="text-slate-500">نحن نفهم سيكولوجية وطريقة بحث المشتري لتوجيهه بدقة نحو متجرك.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- النوع الأول -->
+                <div class="bg-brand-50/40 p-8 rounded-3xl border border-brand-100 space-y-4">
+                    <div
+                        class="w-12 h-12 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-magnifying-glass-location"></i></div>
+                    <h3 class="text-xl font-bold text-navy-800">العميل الباحث عن متجر أو براند معين</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        هو عميل مخلص يبحث مباشرة عن اسم متجرك أو علامتك التجارية في خانة البحث لتسوق السلع المفضلة لديه
+                        مباشرة. يضمن له تطبيق أوردر إيجاد متجرك الرسمي والمنتجات الأصلية مع الاطلاع على التقييمات
+                        الحقيقية والتفاصيل الموثوقة للمتجر.
+                    </p>
+                </div>
+
+                <!-- النوع الثاني -->
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200/60 space-y-4">
+                    <div
+                        class="w-12 h-12 bg-slate-200 text-slate-700 rounded-full flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-sliders"></i></div>
+                    <h3 class="text-xl font-bold text-navy-800">العميل الباحث عن منتج محدد</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        يبحث هذا العميل عن اسم السلعة (مثلاً: "حذاء رياضي") بغض النظر عن اسم المتجر. يقوم بمقارنة
+                        الأسعار والعروض وجودة التقييمات واختيار العرض والبراند الأنسب والسرعة لتأكيد شرائه، مما يتيح
+                        للبراندات الناشئة فرص منافسة عادلة للغاية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- حاسبة مقارنة تكلفة بناء تطبيق خاص مقابل الاشتراك في أوردر -->
+    <section class="py-20 bg-gradient-to-br from-navy-900 to-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">دراسة جدوى مالية</span>
+                    <h2 class="text-3xl font-extrabold font-tajawal">لماذا يختار البائع الشراكة مع Order بدلاً من برمجة
+                        تطبيقه الخاص؟</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        تأسيس وبرمجة متجر أو تطبيق خاص يكلف مئات الآلاف من الجنيهات سنوياً، بالإضافة لمصاريف الصيانة
+                        والخوادم وإدارة شركات الشحن والتسويق الفردي. مع "أوردر" نوفر لك كل هذه البنية التحتية بنقرة زر
+                        وبأقل تكلفة تشغيلية.
+                    </p>
+                    <div class="space-y-3.5">
+                        <p class="flex items-center gap-2 text-sm text-slate-400"><i
+                                class="fa-solid fa-circle-check text-brand-500"></i> متجر إلكتروني احترافي مجهز في دقائق
+                        </p>
+                        <p class="flex items-center gap-2 text-sm text-slate-400"><i
+                                class="fa-solid fa-circle-check text-brand-500"></i> توفير مصاريف السيرفرات والتحديث
+                            البرمجي</p>
+                        <p class="flex items-center gap-2 text-sm text-slate-400"><i
+                                class="fa-solid fa-circle-check text-brand-500"></i> شركات شحن معتمدة ومدمجة بالتطبيق
+                            تلقائياً</p>
+                    </div>
+                </div>
+
+                <div class="bg-white text-slate-800 p-8 rounded-3xl shadow-xl space-y-6">
+                    <h3 class="text-xl font-bold text-navy-800 border-b border-slate-100 pb-3"><i
+                            class="fa-solid fa-calculator ml-1 text-brand-500"></i> حاسبة التوفير المالي</h3>
+
+                    <div class="space-y-4">
+                        <div
+                            class="flex justify-between text-xs sm:text-sm font-bold text-slate-500 border-b border-slate-100 pb-2">
+                            <span>البند المصروف</span>
+                            <span>التطبيق الفردي الخاص</span>
+                            <span class="text-brand-500">شراكة أوردر</span>
+                        </div>
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span>برمجة وتطوير المتجر</span>
+                            <span class="line-through text-slate-400">75,000 ج.م</span>
+                            <span class="text-green-600 font-bold">0 ج.م (مشمول)</span>
+                        </div>
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span>مصاريف الخوادم والـ API سنويًا</span>
+                            <span class="line-through text-slate-400">18,000 ج.م</span>
+                            <span class="text-green-600 font-bold">0 ج.م (مشمول)</span>
+                        </div>
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span>التعاقد والربط اللوجستي مع الشحن</span>
+                            <span class="line-through text-slate-400">12,000 ج.م</span>
+                            <span class="text-green-600 font-bold">0 ج.م (جاهز)</span>
+                        </div>
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span>عمولات السحب والتحويل المالي</span>
+                            <span class="line-through text-slate-400">3% + رسوم إضافية</span>
+                            <span class="text-green-600 font-bold">سحب فوري مجاني</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-50 p-5 rounded-2xl border border-brand-100 text-center">
+                        <span class="text-xs text-slate-500 font-bold">إجمالي التوفير في عامك الأول</span>
+                        <div class="text-3xl font-black text-brand-500 mt-1 font-tajawal">105,000+ ج.م</div>
+                        <p class="text-[10px] text-slate-400 mt-1">تستطيع ضخ هذه الوفورات المالية كلياً لتكبير مخزونك
+                            وسلعك وتوسعة حجم عملك!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: مميزات المنصة للعملاء والتوصيل السريع للمحافظات -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative flex justify-center lg:order-last">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/7723509751316643837"
+                        alt="توصيل سريع لكافة المحافظات" class="rounded-[40px] shadow-lg max-w-md w-full object-cover">
+                </div>
+                <div class="space-y-8">
+                    <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">البعد اللوجستي</span>
+                    <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">توصيل فائق السرعة لكامل المحافظات
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        نحن لا نوفر شحناً عادياً ومتقطعاً؛ بل نمتلك شراكات استراتيجية متكاملة لربط متاجرك بعملاء في كافة
+                        مدن ومراكز المحافظات بكل سهولة:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <span
+                                class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500 text-lg flex-shrink-0"><i
+                                    class="fa-solid fa-truck-ramp-box"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">شركات شحن عملاقة ومعتمدة</h4>
+                                <p class="text-xs text-slate-500 mt-1">التعامل مع أهم وأبرز مزودي الخدمات اللوجستية
+                                    لضمان سلامة الطرود والشحنات.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span
+                                class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500 text-lg flex-shrink-0"><i
+                                    class="fa-solid fa-road-barrier"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">توصيل سريع (30 - 60 دقيقة)</h4>
+                                <p class="text-xs text-slate-500 mt-1">متاح في المناطق المغطاة بالأسطول السريع للطرود
+                                    العاجلة والحرارية.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <span
+                                class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500 text-lg flex-shrink-0"><i
+                                    class="fa-solid fa-house-chimney"></i></span>
+                            <div>
+                                <h4 class="font-bold text-navy-800 text-sm">توصيل مباشر لباب المنزل</h4>
+                                <p class="text-xs text-slate-500 mt-1">الوصول الفعلي لعنوان العميل الدقيق بكل سهولة
+                                    وموثوقية عالية في كافة المحافظات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن: لماذا سينجح تطبيق أوردر؟ (The Balanced Ecosystem) -->
+    <section id="why-succeed" class="py-20 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-500 font-bold uppercase tracking-widest text-sm">نموذج الاستدامة والتوازن</span>
+                <h2 class="text-3xl font-extrabold text-navy-800 font-tajawal">لماذا سينجح نموذج أوردر اللوجستي؟</h2>
+                <p class="text-slate-500">نحن نؤمن بالتوازن الفائق. نجاحنا يعتمد على ازدهار وتكامل الأطراف الأربعة
+                    للمنظومة:</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- الطرف 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm text-center space-y-3">
+                    <span
+                        class="w-12 h-12 bg-orange-100 text-brand-500 rounded-full flex items-center justify-center text-xl mx-auto"><i
+                            class="fa-solid fa-user-group"></i></span>
+                    <h3 class="font-bold text-navy-800 text-sm">العملاء والمشترون</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">يبحثون دوماً عن أفضل المنتجات بأسهل وأسرع تجربة
+                        شراء وحماية للمدفوعات.</p>
+                </div>
+
+                <!-- الطرف 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm text-center space-y-3">
+                    <span
+                        class="w-12 h-12 bg-orange-100 text-brand-500 rounded-full flex items-center justify-center text-xl mx-auto"><i
+                            class="fa-solid fa-store"></i></span>
+                    <h3 class="font-bold text-navy-800 text-sm">البائعون وأصحاب المتاجر</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">يحققون نمواً حقيقياً ومبيعات قياسية بأقل تكاليف
+                        تأسيس وتشغيل للمخازن.</p>
+                </div>
+
+                <!-- الطرف 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm text-center space-y-3">
+                    <span
+                        class="w-12 h-12 bg-orange-100 text-brand-500 rounded-full flex items-center justify-center text-xl mx-auto"><i
+                            class="fa-solid fa-gem"></i></span>
+                    <h3 class="font-bold text-navy-800 text-sm">البراندات الكبرى والعالمية</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">تضمن وصولاً فائقاً ومستداماً لجمهور استهلاكي ضخم
+                        مع قنوات بيع جديدة كلياً.</p>
+                </div>
+
+                <!-- الطرف 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/50 shadow-sm text-center space-y-3">
+                    <span
+                        class="w-12 h-12 bg-orange-100 text-brand-500 rounded-full flex items-center justify-center text-xl mx-auto"><i
+                            class="fa-solid fa-truck-fast"></i></span>
+                    <h3 class="font-bold text-navy-800 text-sm">شركاء الشحن واللوجستيات</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">يقدمون أفضل كفاءة تشغيلية وتوزيع سريع للبضائع مع
+                        ضمان سلامتها الكاملة.</p>
+                </div>
+            </div>
+
+            <!-- جملة الخاتمة الملهمة من الصورة -->
+            <div class="mt-16 text-center max-w-2xl mx-auto">
+                <div
+                    class="inline-flex items-center justify-center w-14 h-14 bg-brand-500 text-white rounded-full text-2xl shadow-md mb-4">
+                    <i class="fa-solid fa-trophy"></i></div>
+                <h4 class="text-xl font-bold text-navy-800 font-tajawal">"كلما زاد عدد الأطراف داخل المنصة.. زادت القيمة
+                    للجميع"</h4>
+                <p class="text-slate-500 text-sm mt-2">
+                    في النهاية، أوردر ليس مجرد منصة تجارية عادية؛ بل هو شريك نجاح استراتيجي متكامل لكل من يبيع ولكل من
+                    يشتري في السوق المحلي والإقليمي.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر الصفحة (Footer) -->
+    <footer class="bg-navy-900 text-slate-400 py-12 border-t border-white/5 text-center md:text-right">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-xs sm:text-sm">
+            <div class="space-y-4">
+                <div class="flex items-center justify-center md:justify-start gap-3">
+                    <div
+                        class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md">
+                        O</div>
+                    <span class="text-xl font-bold text-white font-tajawal">أوردر <span
+                            class="text-brand-500">ORDER</span></span>
+                </div>
+                <p class="leading-relaxed text-slate-500">منظومة تجارة إلكترونية متكاملة تربط الموردين بالعملاء وتقدم
+                    أفضل الباقات والحلول التقنية واللوجستية بأمان تام وسرعة قصوى.</p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-sm">روابط الوصول السريع</h4>
+                <ul class="space-y-2 text-slate-500">
+                    <li><a href="#trial-plans" class="hover:text-white transition-all">خطط الاشتراك والامتيازات</a></li>
+                    <li><a href="#post-trial-pricing" class="hover:text-white transition-all">باقات ما بعد التجربة</a>
+                    </li>
+                    <li><a href="#marketing-support" class="hover:text-white transition-all">الدعم التسويقي والترويج</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-sm">قنوات الدعم الفني والمكتب الرئيسي</h4>
+                <ul class="space-y-2 text-slate-500">
+                    <li><i class="fa-solid fa-envelope ml-2 text-brand-500"></i> info@tryorder.com</li>
+                    <li><i class="fa-solid fa-phone ml-2 text-brand-500"></i> الخط الساخن والاتصال السريع: 19000</li>
+                    <li>متاحون لخدمتكم وإعداد متاجرك على مدار الساعة.</li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-white/5 text-center text-xs text-slate-600">
+            <p>© 2026 ORDER. جميع الحقوق محفوظة لتطبيق أوردر للحلول اللوجستية وتأسيس المتاجر الذكية.</p>
+        </div>
+    </footer>
+
+    <!-- مودال الانضمام والتسجيل الفوري المخصص للشريك (Interactive Modal) -->
+    <div id="modal-join"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative space-y-6 text-right">
+            <button onclick="toggleModal('modal-join')"
+                class="absolute top-6 left-6 text-slate-400 hover:text-navy-800 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-2xl font-black text-navy-800 font-tajawal">انضم كشريك في أوردر</h3>
+            <p class="text-slate-500 text-xs sm:text-sm">ابدأ فوراً فترة التجربة المجانية الخالية من الالتزامات المالية،
+                وسيصلك اتصال من ممثل الشراكات لإعداد المتجر وتدريب موظفيك.</p>
+
+            <form onsubmit="handlePartnerJoin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">اسم البراند / النشاط التجاري:</label>
+                    <input type="text" required placeholder="مثال: متجر الهدى للأحذية"
+                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">نوع الباقة التجريبية المطلوبة:</label>
+                    <select
+                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option>باقة البراندات الصغيرة (3 أشهر مجاناً)</option>
+                        <option>باقة البراندات المتوسطة (3 أشهر مجاناً)</option>
+                        <option>باقة البراندات الكبيرة والعالمية (6 أشهر مجاناً)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف للتواصل (مفعل واتساب):</label>
+                    <input type="tel" required placeholder="مثال: 01023456789"
+                        class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-left"
+                        dir="ltr">
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="modal-terms" required
+                        class="w-4 h-4 rounded text-brand-500 focus:ring-brand-500">
+                    <label for="modal-terms" class="text-xs text-slate-500">أوافق على الشروط والخصوصية اللوجستية
+                        للمنصة.</label>
+                </div>
+                <button type="submit"
+                    class="w-full bg-brand-500 hover:bg-brand-600 text-white font-extrabold py-3.5 rounded-xl transition-all shadow-md text-sm">
+                    إرسال طلب التفعيل الفوري
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- كارت رسالة التنبيه اللحظي السريع بدلاً من alert() -->
+    <div id="toast-message"
+        class="hidden fixed bottom-6 left-6 z-50 bg-green-500 text-white font-bold py-3.5 px-6 rounded-2xl shadow-xl flex items-center gap-3 transition-all">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span class="text-sm">تم استلام طلب شراكتك بنجاح! جاري التواصل لتفعيل المتجر.</span>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+    body {
+        font-family: 'Cairo', sans-serif;
+        background-color: #f8fafc;
+    }
+
+    .tab-active {
+        border-color: #f7941d;
+        color: #f7941d;
+        background-color: #fff8eb;
+    }
